@@ -202,6 +202,14 @@ input {
     cursor: pointer;
 }
 
+.resultado-pesquisa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
 .input-invalido {
     width: 600px;
     margin: 0 auto;
@@ -216,6 +224,27 @@ input {
     gap: 10px;
     border-radius: 6px;
     margin-bottom: 30px;
+}
+
+.cafe-pesquisado {
+    width: 600px;
+    background-color: white;
+    padding: 15px;
+    border-radius: 6px;
+}
+
+.nome-cafe {
+    font-weight: bold;
+    font-size: large;
+    margin-bottom: 10px;
+}
+
+.favoritar {
+    font-size: large;
+    margin-top: 15px;
+    padding: 8px;
+    border-radius: 6px;
+    background-color: orange;
 }
 
 footer {

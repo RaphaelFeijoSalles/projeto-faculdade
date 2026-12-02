@@ -37,16 +37,15 @@ async function pesquisarCafes(input) {
 
 const botaoPesquisa = document.querySelector(".botao-pesquisar");
 const botaoFavoritos = document.querySelector(".botao-favoritos")
-const mensagemInputInvaludo = document.querySelector(".input-invalido");
 
 // listener do botão de pesquisar
 botaoPesquisa.addEventListener("click", async () => {
     const divPesquisa = document.querySelector(".resultado-pesquisa")
     const input = document.querySelector("input").value.trim().toLowerCase();
-    const mensagemInputInvaludo = document.querySelector(".input-invalido");
+    const mensagemInputInvalido = document.querySelector(".input-invalido");
 
     if (input.length < 3) {
-        if (!mensagemInputInvaludo) {
+        if (!mensagemInputInvalido) {
             const avisoEntradaInvalida = document.createElement("div");
             avisoEntradaInvalida.classList.add("input-invalido");
             avisoEntradaInvalida.innerHTML = `
@@ -57,7 +56,22 @@ botaoPesquisa.addEventListener("click", async () => {
         };
     }
     else {
+        if(mensagemInputInvalido) {mensagemInputInvalido.remove()};
 
+        const resultadoPesquisa = await pesquisarCafes(input);
+        resultadoPesquisa.forEach((cafe) => {
+            const divCafe = document.createElement("div");
+            divCafe.classList.add("cafe-pesquisado");
+            divCafe.innerHTML = `
+                <p class="nome-cafe">${cafe.recipe_name.charAt(0).toUpperCase() + cafe.recipe_name.slice(1)}</p>
+                <p>Avaliação geral: <span>${cafe.average_rating}</span></p>
+                <p>Método de preparo: <span>${cafe.brewing_method}</span></p>
+                <p>Tipo de grão: <span>${cafe.bean_type}</span></p>
+                <p>Equipamento usado: <span>${cafe.equipment_used}</span></p>
+                <button class="favoritar">Favoritar</p>
+            `
+            divPesquisa.appendChild(divCafe)
+        });
     }
 })
 
