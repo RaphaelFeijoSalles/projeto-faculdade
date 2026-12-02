@@ -151,12 +151,100 @@ ul {
 
 .link-card {
     display: block;
-    color: #1769aa;
+    color: #1768ab;
     margin: 9px 0;
 }
 
 .link-card:hover {
     text-decoration: underline;
+}
+
+.caixa-pesquisa {
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    margin-bottom: 40px;
+}
+
+input {
+    margin: 10px;
+    width: 500px;
+    height: 40px;
+    font-size: 20px;
+    padding-left: 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc
+}
+
+.botao-pesquisar {
+    margin: 10px;
+    width: 110px;
+    height: 40px;
+    font-size: 18px;
+    border-radius: 6px;
+    background-color: #1768ab;
+    border: 0px;
+    color: rgb(255, 255, 255);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.botao-favoritos {
+    margin: 10px;
+    width: 110px;
+    height: 40px;
+    font-size: 18px;
+    border-radius: 6px;
+    background-color: orange;
+    border: 0px;
+    color: rgb(255, 255, 255);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.resultado-pesquisa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.input-invalido {
+    width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    background-color: rgba(255, 0, 0, 0.945);
+    justify-content: center;
+    color: rgb(255, 255, 255);
+    gap: 10px;
+    border-radius: 6px;
+    margin-bottom: 30px;
+}
+
+.cafe-pesquisado {
+    width: 600px;
+    background-color: white;
+    padding: 15px;
+    border-radius: 6px;
+}
+
+.nome-cafe {
+    font-weight: bold;
+    font-size: large;
+    margin-bottom: 10px;
+}
+
+.favoritar {
+    font-size: large;
+    margin-top: 15px;
+    padding: 8px;
+    border-radius: 6px;
+    background-color: orange;
 }
 
 footer {
